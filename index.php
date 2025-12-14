@@ -122,17 +122,16 @@ function icon_svg($name)
 
             <!-- Center links (hidden on mobile) -->
             <div class="nav-links" role="menubar" aria-label="Primary">
-                <a href="#program" role="menuitem">Program Studi</a>
-                <a href="#fasilitas" role="menuitem">Fasilitas</a>
-                <a href="#testimoni" role="menuitem">Testimoni</a>
-                <a href="#faq" role="menuitem">FAQ</a>
-                <a href="#kontak" role="menuitem">Kontak</a>
+                <a href="index.php" role="menuitem" style="color:var(--blue-600)">Beranda</a>
+                <a href="program.php" role="menuitem">Program Studi</a>
+                <a href="news.php" role="menuitem">Berita</a>
+                <a href="jadwal.php" role="menuitem">Jadwal</a>
             </div>
 
             <!-- Right side actions -->
             <div class="nav-actions">
                 <!-- "Masuk" (login) desktop  -->
-                <a class="btn-ghost nav-desktop-only" href="#">Masuk</a>
+                <a class="btn-ghost nav-desktop-only" href="login.php">Masuk</a>
                 <!-- CTA -->
                 <a class="btn-primary" href="pendaftaran.php">Daftar Sekarang</a>
 
@@ -144,12 +143,11 @@ function icon_svg($name)
 
         <!-- Mobile collapsible menu -->
         <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
-            <a href="#program">Program Studi</a>
-            <a href="#fasilitas">Fasilitas</a>
-            <a href="#testimoni">Testimoni</a>
-            <a href="#faq">FAQ</a>
-            <a href="#kontak">Kontak</a>
-            <a href="#">Masuk</a>
+            <a href="index.php" style="color:var(--blue-600)">Beranda</a>
+            <a href="program.php">Program Studi</a>
+            <a href="news.php">Berita</a>
+            <a href="jadwal.php">Jadwal</a>
+            <a href="login.php">Masuk</a>
             <a href="pendaftaran.php" style="margin-top:8px;font-weight:900">Daftar Sekarang</a>
         </div>
     </nav>
@@ -377,253 +375,13 @@ function icon_svg($name)
             btn.setAttribute('aria-expanded', !isExpanded);
             menu.style.display = isExpanded ? 'none' : 'flex';
         });
+
+        // minor: show hero note on md+
+        if (window.matchMedia('(min-width: 768px)').matches) {
+            const note = document.querySelector('.hero-note');
+            if (note) note.style.display = 'block';
+        }
     </script>
-</body>
-
-</html>
-</section>
-
-<!-- FASILITAS -->
-<section id="fasilitas" class="section section--muted">
-    <div class="container">
-        <div class="mb-10">
-            <h2 class="title">Fasilitas Modern</h2>
-            <p class="subtitle">Belajar nyaman, praktik optimal</p>
-        </div>
-        <div class="grid grid-4">
-            <?php foreach ($fasilitas as $f): ?>
-                <div class="facility">
-                    <div class="icon" aria-hidden="true" style="color:var(--blue-600)"><?= icon_svg($f['icon']); ?>
-                    </div>
-                    <h3 style="margin:0 0 4px;font-weight:800;color:#0f172a"><?= htmlspecialchars($f['title']) ?></h3>
-                    <p style="margin:6px 0 0;font-size:14px;color:var(--slate-600)"><?= htmlspecialchars($f['desc']) ?>
-                    </p>
-                </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
-<!-- TESTIMONI (Carousel) -->
-<section id="testimoni" class="section">
-    <div class="container">
-        <div class="mb-10">
-            <h2 class="title">Kata Alumni</h2>
-            <p class="subtitle">Cerita nyata dari kampus ke karier</p>
-        </div>
-
-        <div class="carousel" id="carousel">
-            <div class="carousel-track" id="carousel-track">
-                <?php foreach ($carouselImages as $item): ?>
-                    <div class="carousel-item">
-                        <img src="<?= htmlspecialchars($item['src']) ?>" alt="<?= htmlspecialchars($item['name']) ?>"
-                            style="border-radius:16px;height:290px;width:100%;object-fit:cover" />
-                        <div>
-                            <p style="margin:0 0 8px;color:var(--slate-700)">“<?= htmlspecialchars($item['quote']) ?>”
-                            </p>
-                            <p style="margin:0;font-weight:700;color:#0f172a"><?= htmlspecialchars($item['name']) ?></p>
-                            <p style="margin:4px 0 0;color:#6b7280;font-size:14px">
-                                <?= htmlspecialchars($item['role']) ?>
-                            </p>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-            <div class="carousel-controls">
-                <button class="carousel-btn" aria-label="Prev" onclick="carouselPrev()">◀</button>
-                <button class="carousel-btn" aria-label="Next" onclick="carouselNext()">▶</button>
-            </div>
-            <div class="dots" id="carousel-dots"></div>
-        </div>
-    </div>
-</section>
-
-<!-- FAQ (Accordion) -->
-<section id="faq" class="section" style="background:linear-gradient(#fff, var(--slate-50))">
-    <div class="container" style="max-width:860px">
-        <div class="mb-10">
-            <h2 class="title">Pertanyaan Umum</h2>
-            <p class="subtitle">Informasi pendaftaran & perkuliahan</p>
-        </div>
-
-        <div class="accordion" id="faq-acc">
-            <?php foreach ($faq as $i => $q): ?>
-                <div class="acc-item">
-                    <button class="acc-header" type="button"
-                        onclick="toggleAcc(this)"><?= htmlspecialchars($q['q']) ?></button>
-                    <div class="acc-content">
-                        <p><?= htmlspecialchars($q['a']) ?></p>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
-<!-- CTA -->
-<section class="section">
-    <div class="container">
-        <div class="cta">
-            <div>
-                <h3 style="margin:0 0 6px;font-size:22px;font-weight:900">Siap jadi talenta digital masa depan?</h3>
-                <p style="margin:0;color:#dbeafe">Daftar sekarang dan amankan kursi di gelombang beasiswa.</p>
-            </div>
-            <div style="display:flex;gap:12px">
-                <a class="btn btn--light" href="pendaftaran.php">Daftar Sekarang</a>
-                <a class="btn btn--outline" href="jadwal.php">Jadwal Info Session</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<?php
-include 'data/news.php';
-?>
-
-<!-- FOOTER -->
-<!-- Footer content kept, but styles updated to match BSI-ish layout: columns, CTA area, socials -->
-<footer id="kontak" aria-labelledby="footer-heading">
-    <div class="container">
-        <div class="footer-grid">
-            <div>
-                <div class="footer-brand">
-                    <!-- small mark + name -->
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect width="24" height="24" rx="6" fill="#eef2ff"></rect>
-                        <path d="M6 12h12" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" />
-                    </svg>
-                    <div>
-                        <div style="font-weight:900;color:#0f172a">Kampus BSI</div>
-                        <div style="font-size:13px;color:var(--slate-600)">Kampus praktis & relevan untuk industri.
-                        </div>
-                    </div>
-                </div>
-                <p style="margin:12px 0 0">Kampus praktis & relevan untuk industri. Kami bantu kamu siap kerja sejak
-                    semester awal.</p>
-            </div>
-            <div class="footer-links">
-                <h4 style="margin:0 0 12px;font-weight:700;color:#0f172a">Tautan</h4>
-                <ul>
-                    <li><a href="#program">Program Studi</a></li>
-                    <li><a href="#fasilitas">Fasilitas</a></li>
-                    <li><a href="#testimoni">Testimoni</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h4 style="margin:0 0 12px;font-weight:700;color:#0f172a">Kontak</h4>
-                <ul>
-                    <li>Email: <a href="mailto:admisi@kampusbsi.ac.id">admisi@kampusbsi.ac.id</a></li>
-                    <li>Telp: (021) 123-4567</li>
-                    <li>Alamat: Jl. Kampus No. 1, Bekasi</li>
-                </ul>
-            </div>
-            <div>
-                <h4 style="margin:0 0 12px;font-weight:700;color:#0f172a">Ikuti Kami</h4>
-                <div style="display:flex;gap:8px" class="socials">
-                    <a class="btn btn--light btn--xs" href="https://www.instagram.com/kuliahbsiaja/?hl=en"
-                        target="_blank">IG</a>
-                    <a class="btn btn--light btn--xs" href="https://www.youtube.com/@KuliahBSIAja"
-                        target="_blank">YT</a>
-                    <a class="btn btn--light btn--xs" href="https://www.tiktok.com/@ubsi_official"
-                        target="_blank">TT</a>
-                </div>
-                <div style="margin-top:12px">
-                    <a class="btn btn--primary" href="pendaftaran.php" style="display:inline-block">Daftar
-                        Sekarang</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div>© <?= date('Y') ?> Kampus BSI.</div>
-            <div style="color:var(--slate-500)">Terakreditasi oleh BAN-PT / LLDikti - Informasi resmi & transparan.
-            </div>
-        </div>
-    </div>
-</footer>
-
-<script>
-    // ------- NAVIGASI buat mobile toggle -------
-    (function () {
-        const btn = document.getElementById('nav-toggle');
-        const menu = document.getElementById('mobile-menu');
-        if (!btn || !menu) return;
-        btn.addEventListener('click', () => {
-            const expanded = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!expanded));
-            menu.style.display = expanded ? 'none' : 'block';
-            menu.setAttribute('aria-hidden', String(expanded));
-        });
-        // Close menu on resize > breakpoint to avoid stuck open state
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 880) {
-                menu.style.display = 'none';
-                menu.setAttribute('aria-hidden', 'true');
-                btn.setAttribute('aria-expanded', 'false');
-            }
-        });
-    })();
-
-    // ------- Accordion -------
-    function toggleAcc(btn) {
-        const item = btn.parentElement;
-        const acc = document.getElementById('faq-acc');
-        // optional: close others
-        Array.from(acc.children).forEach(i => {
-            if (i !== item) i.classList.remove('open');
-        });
-        item.classList.toggle('open');
-    }
-
-    // ------- Carousel -------
-    const track = document.getElementById('carousel-track');
-    const dotsWrap = document.getElementById('carousel-dots');
-    const items = Array.from(track.children);
-    let idx = 0;
-    let timer;
-
-    function renderDots() {
-        dotsWrap.innerHTML = '';
-        items.forEach((_, i) => {
-            const d = document.createElement('button');
-            d.className = 'dot' + (i === idx ? ' active' : '');
-            d.setAttribute('aria-label', 'Slide ' + (i + 1));
-            d.onclick = () => {
-                goTo(i);
-            };
-            dotsWrap.appendChild(d);
-        });
-    }
-
-    function goTo(i) {
-        idx = (i + items.length) % items.length;
-        track.style.transform = `translateX(-${idx * 100}%)`;
-        renderDots();
-        resetAuto();
-    }
-
-    function carouselNext() {
-        goTo(idx + 1);
-    }
-
-    function carouselPrev() {
-        goTo(idx - 1);
-    }
-
-    function resetAuto() {
-        clearInterval(timer);
-        timer = setInterval(() => goTo(idx + 1), 5000);
-    }
-    renderDots();
-    resetAuto();
-
-    // minor: show hero note on md+
-    if (window.matchMedia('(min-width: 768px)').matches) {
-        const note = document.querySelector('.hero-note');
-        if (note) note.style.display = 'block';
-    }
-</script>
 </body>
 
 </html>

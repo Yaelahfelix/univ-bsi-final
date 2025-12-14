@@ -198,396 +198,65 @@ $activeLevel = 'd3';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Program Studi di Kampus BSI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --slate-50: #f8fafc;
-      --slate-100: #f1f5f9;
-      --slate-200: #e2e8f0;
-      --slate-600: #475569;
-      --slate-700: #334155;
-      --indigo-600: #4f46e5;
-      --blue-600: #2563eb;
-      --card: #ffffff
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      color: #0f172a;
-      background: #fff
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 64px 16px
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.1;
-      margin: 0 0 12px;
-      background: linear-gradient(90deg, #1d4ed8, #4338ca);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      font-weight: 900
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 3.5vw, 2rem);
-      margin: 0 0 16px
-    }
-
-    p {
-      margin: 0
-    }
-
-    .muted {
-      color: var(--slate-600)
-    }
-
-    .section {
-      margin-top: 96px
-    }
-
-    /* Grid */
-    .grid {
-      display: grid;
-      gap: 24px
-    }
-
-    .grid-3 {
-      grid-template-columns: repeat(1, minmax(0, 1fr))
-    }
-
-    .grid-2 {
-      grid-template-columns: repeat(1, minmax(0, 1fr))
-    }
-
-    @media(min-width:768px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr)
-      }
-
-      .grid-2 {
-        grid-template-columns: repeat(2, 1fr)
-      }
-    }
-
-    @media(min-width:1024px) {
-      .grid-3-lg {
-        grid-template-columns: repeat(3, 1fr)
-      }
-    }
-
-    /* Card */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-      transition: transform .2s, box-shadow .2s
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(2, 6, 23, .08)
-    }
-
-    .card img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 12px 12px 0 0;
-      margin: -16px -16px 12px -16px
-    }
-
-    .alumni-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      height: 100%;
-      padding: 20px;
-      /* kasih ruang biar gak nempel border */
-    }
-
-    .alumni-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Alumni (fix avatar always round) */
-    .alumni-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      height: 100%;
-      padding: 20px
-    }
-
-    .alumni-head {
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
-
-    /* Container bulat */
-    .alumni-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .alumni-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border-radius: inherit;
-    }
-
-    .alumni-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 30px
-    }
-
-    .alumni-name {
-      font-weight: 700;
-      line-height: 1.1;
-      margin: 0
-    }
-
-    .alumni-meta {
-      font-size: 12px;
-      color: var(--slate-600);
-      margin-top: 2px
-    }
-
-    .alumni-quote {
-      margin-top: 10px;
-      color: var(--slate-700);
-      font-size: .95rem;
-      line-height: 1.6
-    }
-
-    .alumni-quote {
-      margin-top: 6px;
-      color: var(--slate-700);
-      font-size: .95rem;
-      line-height: 1.6;
-    }
-
-
-    /* Badges & button */
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      font-size: 12px;
-      color: #0f172a
-    }
-
-    .badge.gray {
-      background: #f3f4f6;
-      border-color: #e5e7eb
-    }
-
-    .badge.indigo {
-      background: #eef2ff;
-      border-color: #e0e7ff;
-      color: #3730a3
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: var(--blue-600);
-      color: white;
-      text-decoration: none;
-      font-weight: 600;
-      border: 1px solid transparent
-    }
-
-    .btn:hover {
-      filter: brightness(.95)
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px
-    }
-
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--slate-200);
-      background: #fff;
-      color: #334155;
-      cursor: pointer
-    }
-
-    .tab-btn.active {
-      background: var(--blue-600);
-      border-color: var(--blue-600);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, .2)
-    }
-
-    /* Accordion */
-    .accordion {
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      overflow: hidden
-    }
-
-    .acc-item+.acc-item {
-      border-top: 1px solid var(--slate-200)
-    }
-
-    .acc-header {
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer
-    }
-
-    .acc-title {
-      font-weight: 600
-    }
-
-    .acc-tags {
-      display: none;
-      gap: 8px
-    }
-
-    @media(min-width:768px) {
-      .acc-tags {
-        display: flex
-      }
-    }
-
-    .acc-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .25s ease;
-      padding: 0 20px
-    }
-
-    .acc-content.open {
-      padding: 12px 20px 20px 40px
-    }
-
-    .acc-content ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--slate-700)
-    }
-
-    /* Simple utilities */
-    .center {
-      text-align: center
-    }
-
-    .mt-4 {
-      margin-top: 16px
-    }
-
-    .mt-6 {
-      margin-top: 24px
-    }
-
-    .mt-8 {
-      margin-top: 32px
-    }
-
-    .pt-6 {
-      padding-top: 24px
-    }
-
-    .border-t {
-      border-top: 1px solid var(--slate-200)
-    }
-
-    /* Partner grid */
-    .partner-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px
-    }
-
-    @media(min-width:640px) {
-      .partner-grid {
-        grid-template-columns: repeat(3, 1fr)
-      }
-    }
-
-    @media(min-width:1024px) {
-      .partner-grid {
-        grid-template-columns: repeat(6, 1fr)
-      }
-    }
-
-    .partner {
-      background: #fff;
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 12px
-    }
-
-    .partner img {
-      display: block;
-      margin: 0 auto;
-      height: 40px;
-      object-fit: contain
-    }
-
-    a.underline {
-      color: var(--blue-600)
-    }
-
-    a.underline:hover {
-      text-decoration: none
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- ---------- NAVIGASI ---------- -->
+  <nav class="nav" role="navigation" aria-label="Main Navigation">
+    <div class="container nav-inner">
+      <!-- Brand -->
+      <div class="brand">
+        <a href="index.php" aria-label="Kampus BSI home" style="display:flex;align-items:center;gap:12px">
+          <img src="https://bsi.today/wp-content/uploads/2021/05/logo-bsi.png" alt="BSI logo" />
+          <span>Kampus <span style="color:var(--accent)">BSI</span></span>
+        </a>
+      </div>
+
+      <!-- Center links (hidden on mobile) -->
+      <div class="nav-links" role="menubar" aria-label="Primary">
+        <a href="index.php" role="menuitem">Beranda</a>
+        <a href="program.php" role="menuitem" style="color:var(--blue-600)">Program Studi</a>
+        <a href="news.php" role="menuitem">Berita</a>
+        <a href="jadwal.php" role="menuitem">Jadwal</a>
+      </div>
+
+      <!-- Right side actions -->
+      <div class="nav-actions">
+        <!-- "Masuk" (login) desktop  -->
+        <a class="btn-ghost nav-desktop-only" href="login.php">Masuk</a>
+        <!-- CTA -->
+        <a class="btn-primary" href="pendaftaran.php">Daftar Sekarang</a>
+
+        <!-- Display Mobile -->
+        <button class="hamburger" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu"
+          aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile collapsible menu -->
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <a href="index.php">Beranda</a>
+      <a href="program.php" style="color:var(--blue-600)">Program Studi</a>
+      <a href="news.php">Berita</a>
+      <a href="jadwal.php">Jadwal</a>
+      <a href="login.php">Masuk</a>
+      <a href="pendaftaran.php" style="margin-top:8px;font-weight:900">Daftar Sekarang</a>
+    </div>
+  </nav>
+
   <main class="container">
     <!-- HERO -->
-    <section class="center">
-      <h1>Program Studi di Kampus BSI</h1>
-      <p class="muted" style="max-width:680px;margin:0 auto">Fokus pada kebutuhan industri masa kini dengan kurikulum
+    <section class="center section" style="margin-top:40px">
+      <h1
+        style="font-size:3rem;margin-bottom:16px;background:linear-gradient(90deg, #1d4ed8, #4338ca);-webkit-background-clip:text;color:transparent">
+        Program Studi di Kampus BSI</h1>
+      <p class="muted" style="max-width:680px;margin:0 auto;font-size:1.1rem">Fokus pada kebutuhan industri masa kini
+        dengan kurikulum
         up-to-date, dosen praktisi, dan ekosistem karier nyata.</p>
+      <div style="margin-top:24px">
+        <a href="pendaftaran.php" class="btn btn-primary">Daftar Sekarang</a>
+      </div>
     </section>
 
     <!-- PROGRAM FAVORIT -->
@@ -596,13 +265,20 @@ $activeLevel = 'd3';
       <div class="grid grid-3">
         <?php foreach ($favoritePrograms as $program): ?>
           <article class="card">
-            <img src="<?= htmlspecialchars($program['image']) ?>" alt="">
-            <h3 style="font-size:1.125rem;font-weight:700;margin:4px 0 0"><?= htmlspecialchars($program['title']) ?></h3>
-            <p class="muted" style="font-size:.95rem;margin-top:6px"><?= htmlspecialchars($program['desc']) ?></p>
-            <div class="badges mt-4">
-              <?php foreach ($program['tags'] as $tag): ?>
-                <span class="badge"><?= htmlspecialchars($tag) ?></span>
-              <?php endforeach; ?>
+            <img src="<?= htmlspecialchars($program['image']) ?>" alt=""
+              style="width:100%;height:180px;object-fit:cover;border-radius:12px 12px 0 0">
+            <div class="card-body">
+              <h3 style="font-size:1.125rem;font-weight:700;margin:4px 0 0"><?= htmlspecialchars($program['title']) ?>
+              </h3>
+              <p class="muted" style="font-size:.95rem;margin-top:6px"><?= htmlspecialchars($program['desc']) ?></p>
+              <div class="badges mt-4" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                <?php foreach ($program['tags'] as $tag): ?>
+                  <span class="badge"><?= htmlspecialchars($tag) ?></span>
+                <?php endforeach; ?>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="pendaftaran.php" class="btn btn--sm btn-primary" style="width:100%;text-align:center">Daftar</a>
             </div>
           </article>
         <?php endforeach; ?>
@@ -611,37 +287,40 @@ $activeLevel = 'd3';
 
     <!-- DAFTAR LENGKAP PROGRAM -->
     <section id="daftar-program" class="section">
-      <div>
+      <div style="text-align:center;margin-bottom:24px">
         <h2>Daftar Lengkap Program</h2>
         <p class="muted">Pilih jenjang untuk melihat semua program studi.</p>
       </div>
 
-      <div class="tabs">
+      <div class="tabs" style="display:flex;justify-content:center;gap:12px;margin-bottom:24px">
         <?php foreach ($levels as $l): ?>
-          <button class="tab-btn <?= $l['name'] === $activeLevel ? 'active' : '' ?>"
-            data-level="<?= $l['name'] ?>"><?= htmlspecialchars($l['title']) ?></button>
+          <button class="btn btn--light tab-btn <?= $l['name'] === $activeLevel ? 'active' : '' ?>"
+            data-level="<?= $l['name'] ?>" style="border-radius:999px"><?= htmlspecialchars($l['title']) ?></button>
         <?php endforeach; ?>
       </div>
 
       <?php foreach ($programsByLevel as $levelName => $programs): ?>
-        <div class="grid grid-2 grid-3-lg mt-6 level-pane" data-level-pane="<?= $levelName ?>"
+        <div class="grid grid-3 level-pane" data-level-pane="<?= $levelName ?>"
           style="display:<?= $levelName === $activeLevel ? 'grid' : 'none' ?>">
           <?php foreach ($programs as $p): ?>
             <article class="card" style="display:flex;flex-direction:column">
-              <img src="<?= htmlspecialchars($p['banner']) ?>" alt="">
-              <h3 style="font-size:1.05rem;font-weight:600;"><?= htmlspecialchars($p['name']) ?></h3>
-              <p class="muted" style="font-size:.95rem;margin-top:4px;"><?= htmlspecialchars($p['summary']) ?></p>
-              <div class="badges mt-4">
-                <span class="badge gray"><?= htmlspecialchars($p['duration']) ?></span>
-                <span class="badge indigo"><?= htmlspecialchars($p['degree']) ?></span>
+              <img src="<?= htmlspecialchars($p['banner']) ?>" alt=""
+                style="width:100%;height:160px;object-fit:cover;border-radius:12px 12px 0 0">
+              <div class="card-body" style="flex:1">
+                <h3 style="font-size:1.05rem;font-weight:600;"><?= htmlspecialchars($p['name']) ?></h3>
+                <p class="muted" style="font-size:.95rem;margin-top:4px;"><?= htmlspecialchars($p['summary']) ?></p>
+                <div class="badges mt-4" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                  <span class="badge" style="background:#f3f4f6"><?= htmlspecialchars($p['duration']) ?></span>
+                  <span class="badge" style="background:#eef2ff;color:#3730a3"><?= htmlspecialchars($p['degree']) ?></span>
+                </div>
+                <div class="badges mt-4" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                  <?php foreach ($p['tags'] as $t): ?>
+                    <span class="badge"><?= htmlspecialchars($t) ?></span>
+                  <?php endforeach; ?>
+                </div>
               </div>
-              <div class="badges mt-4">
-                <?php foreach ($p['tags'] as $t): ?>
-                  <span class="badge"><?= htmlspecialchars($t) ?></span>
-                <?php endforeach; ?>
-              </div>
-              <div class="mt-6">
-                <a class="btn" href="/program/<?= urlencode($p['code']) ?>">Detail Program</a>
+              <div class="card-footer">
+                <a class="btn btn-primary" href="pendaftaran.php" style="width:100%;text-align:center">Daftar</a>
               </div>
             </article>
           <?php endforeach; ?>
@@ -654,20 +333,23 @@ $activeLevel = 'd3';
       <h2>Kurikulum Unggulan</h2>
       <p class="muted">Mata kuliah inti & kompetensi yang ditekankan di tiap program.</p>
 
-      <div class="accordion mt-6" id="acc">
+      <div class="accordion mt-6" id="acc"
+        style="border:1px solid var(--slate-200);border-radius:16px;overflow:hidden;margin-top:24px">
         <?php foreach ($highlights as $idx => $p):
           $panelId = 'acc-' . $idx; ?>
-          <div class="acc-item">
-            <div class="acc-header" data-acc-toggle="<?= $panelId ?>">
-              <span class="acc-title"><?= htmlspecialchars($p['title']) ?></span>
-              <div class="acc-tags">
+          <div class="acc-item" style="border-bottom:1px solid var(--slate-200)">
+            <div class="acc-header" data-acc-toggle="<?= $panelId ?>"
+              style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff">
+              <span class="acc-title" style="font-weight:600"><?= htmlspecialchars($p['title']) ?></span>
+              <div class="acc-tags" style="display:flex;gap:8px">
                 <?php foreach ($p['tags'] as $t): ?>
                   <span class="badge"><?= htmlspecialchars($t) ?></span>
                 <?php endforeach; ?>
               </div>
             </div>
-            <div class="acc-content" id="<?= $panelId ?>">
-              <ul>
+            <div class="acc-content" id="<?= $panelId ?>"
+              style="max-height:0;overflow:hidden;transition:max-height .25s ease;background:#f8fafc">
+              <ul style="padding:16px 32px;margin:0;color:var(--slate-700)">
                 <?php foreach ($p['courses'] as $c): ?>
                   <li><?= htmlspecialchars($c) ?></li>
                 <?php endforeach; ?>
@@ -683,15 +365,17 @@ $activeLevel = 'd3';
       <h2>Peluang Karier</h2>
       <p class="muted">Gambaran jalur karier lulusan sesuai kebutuhan industri.</p>
 
-      <div class="grid grid-3 mt-6">
+      <div class="grid grid-3 mt-6" style="margin-top:24px">
         <?php foreach ($careers as $k): ?>
           <article class="card">
-            <h3 style="font-size:1.05rem;font-weight:600;"><?= htmlspecialchars($k['title']) ?></h3>
-            <p class="muted" style="font-size:.95rem;margin-top:4px;"><?= htmlspecialchars($k['desc']) ?></p>
-            <div class="badges mt-4">
-              <?php foreach ($k['roles'] as $r): ?>
-                <span class="badge"><?= htmlspecialchars($r) ?></span>
-              <?php endforeach; ?>
+            <div class="card-body">
+              <h3 style="font-size:1.05rem;font-weight:600;"><?= htmlspecialchars($k['title']) ?></h3>
+              <p class="muted" style="font-size:.95rem;margin-top:4px;"><?= htmlspecialchars($k['desc']) ?></p>
+              <div class="badges mt-4" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                <?php foreach ($k['roles'] as $r): ?>
+                  <span class="badge"><?= htmlspecialchars($r) ?></span>
+                <?php endforeach; ?>
+              </div>
             </div>
           </article>
         <?php endforeach; ?>
@@ -703,61 +387,152 @@ $activeLevel = 'd3';
       <h2>Kerjasama Industri & Magang</h2>
       <p class="muted">Akses ke 150+ mitra industri untuk magang, proyek real, dan rekrutmen.</p>
 
-      <div class="partner-grid mt-6">
+      <div class="partner-grid mt-6"
+        style="display:grid;grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));gap:16px;margin-top:24px">
         <?php foreach ($partnerLogos as $logo): ?>
-          <div class="partner"><img src="<?= htmlspecialchars($logo) ?>" alt="partner"></div>
+          <div class="partner"
+            style="background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center">
+            <img src="<?= htmlspecialchars($logo) ?>" alt="partner" style="max-height:40px">
+          </div>
         <?php endforeach; ?>
       </div>
 
-      <article class="card mt-6">
-        <p style="color:var(--slate-700)">Program magang berlangsung 1–2 semester di akhir masa studi, dengan opsi <span
-            style="font-weight:600">penempatan kerja</span> bagi mahasiswa berprestasi.</p>
+      <article class="card mt-6" style="margin-top:24px;background:var(--blue-50);border-color:var(--blue-200)">
+        <div class="card-body">
+          <p style="color:var(--blue-800)">Program magang berlangsung 1–2 semester di akhir masa studi, dengan opsi
+            <span style="font-weight:600">penempatan kerja</span> bagi mahasiswa berprestasi.
+          </p>
+        </div>
       </article>
     </section>
 
     <!-- ALUMNI -->
     <section id="testimoni" class="section">
       <h2>Cerita Alumni</h2>
-      <div class="grid grid-3 mt-6">
+      <div class="grid grid-3 mt-6" style="margin-top:24px">
         <?php foreach ($alumni as $a): ?>
           <article class="card alumni-card">
-            <div class="alumni-head">
-
-              <img src="<?= htmlspecialchars($a['avatar']) ?>" alt=""
-                style="width:30px;height:30px;border-radius:50%;object-fit:cover">
-              <div>
-                <p style="font-weight:700;line-height:1.1;margin:0;">
-                  <?= htmlspecialchars($a['name']) ?>
-                </p>
-                <p class="muted" style="font-size:12px;margin-top:2px;">
-                  <?= htmlspecialchars($a['role']) ?> • <?= htmlspecialchars($a['company']) ?>
-                </p>
+            <div class="card-body">
+              <div class="alumni-head" style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                <img src="<?= htmlspecialchars($a['avatar']) ?>" alt=""
+                  style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+                <div>
+                  <p style="font-weight:700;line-height:1.1;margin:0;">
+                    <?= htmlspecialchars($a['name']) ?>
+                  </p>
+                  <p class="muted" style="font-size:12px;margin-top:2px;">
+                    <?= htmlspecialchars($a['role']) ?> • <?= htmlspecialchars($a['company']) ?>
+                  </p>
+                </div>
               </div>
+              <p style="color:var(--slate-700);font-size:.95rem;line-height:1.6;font-style:italic">
+                “<?= htmlspecialchars($a['quote']) ?>”
+              </p>
             </div>
-            <p style="margin-top:10px;color:var(--slate-700);font-size:.95rem;line-height:1.6">
-              “<?= htmlspecialchars($a['quote']) ?>”
-            </p>
           </article>
         <?php endforeach; ?>
       </div>
     </section>
 
 
-    <section class="center pt-6 border-t section" style="margin-top:64px">
+    <section class="center pt-6 border-t section"
+      style="margin-top:64px;text-align:center;border-top:1px solid var(--slate-200);padding-top:24px">
       <p class="muted" style="font-size:.9rem;margin-top:8px">
-        Belum yakin? <a class="underline" href="/brosur">Unduh brosur lengkap</a>.
+        Belum yakin? <a class="underline" href="#" style="color:var(--blue-600)">Unduh brosur lengkap</a>.
       </p>
     </section>
   </main>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="https://bsi.today/wp-content/uploads/2021/05/logo-bsi.png" alt="BSI Logo" style="height:32px">
+            <span>Kampus BSI</span>
+          </div>
+          <p style="margin-bottom:16px;line-height:1.6">
+            Mencetak generasi digital yang siap kerja, inovatif, dan berakhlak mulia.
+          </p>
+          <div class="socials" style="display:flex;gap:8px">
+            <a href="#">IG</a>
+            <a href="#">FB</a>
+            <a href="#">TW</a>
+            <a href="#">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Akademik</h4>
+          <ul>
+            <li><a href="program.php">Program Studi</a></li>
+            <li><a href="#">Beasiswa</a></li>
+            <li><a href="#">Kalender Akademik</a></li>
+            <li><a href="#">Perpustakaan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Tentang Kami</h4>
+          <ul>
+            <li><a href="#">Sejarah</a></li>
+            <li><a href="#">Visi Misi</a></li>
+            <li><a href="#">Struktur Organisasi</a></li>
+            <li><a href="#">Karir</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Hubungi Kami</h4>
+          <ul>
+            <li>Jl. Kramat Raya No. 98</li>
+            <li>Jakarta Pusat</li>
+            <li>(021) 1234-5678</li>
+            <li>info@bsi.ac.id</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <?= date('Y') ?> Universitas Bina Sarana Informatika. All rights reserved.</div>
+        <div style="display:flex;gap:20px">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('nav-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', !isExpanded);
+        menu.style.display = isExpanded ? 'none' : 'flex';
+      });
+    }
+
     // Tabs
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panes = document.querySelectorAll('[data-level-pane]');
     tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const lvl = btn.getAttribute('data-level');
-        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        tabBtns.forEach(b => {
+          b.classList.toggle('active', b === btn);
+          if (b === btn) {
+            b.classList.remove('btn--light');
+            b.classList.add('btn-primary');
+          } else {
+            b.classList.add('btn--light');
+            b.classList.remove('btn-primary');
+          }
+        });
         panes.forEach(p => { p.style.display = (p.getAttribute('data-level-pane') === lvl) ? 'grid' : 'none'; });
       });
     });
@@ -767,9 +542,9 @@ $activeLevel = 'd3';
       h.addEventListener('click', () => {
         const id = h.getAttribute('data-acc-toggle');
         const panel = document.getElementById(id);
-        const isOpen = panel.classList.contains('open');
+        const isOpen = panel.style.maxHeight !== '0px' && panel.style.maxHeight !== '';
+
         panel.style.maxHeight = isOpen ? '0px' : (panel.scrollHeight + 20) + 'px';
-        panel.classList.toggle('open');
       });
     });
   </script>
